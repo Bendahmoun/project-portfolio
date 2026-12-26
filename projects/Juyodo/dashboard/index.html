@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0d070b" />
+    <title>&#24189;&#29572; &middot; &#21313;&#26332;&#22530; &middot; J&#363;y&#333;-d&#333;</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="petal-layer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span
+      ><span></span><span></span><span></span><span></span><span></span
+      ><span></span><span></span>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar" id="app-sidebar" aria-label="å¹½çŽ„ åæ›œå ‚ sidebar">
+        <a class="brand" href="#today" aria-label="Juyodo home">
+          <span class="brand-mark brand-mark-logo" aria-hidden="true">
+            <img src="assets/juyodo-logo.png" alt="" />
+          </span>
+          <span>
+            <strong>&#24189;&#29572;</strong>
+            <small>
+              &#21313;&#26332;&#22530;
+              &middot;
+              J&#363;y&#333;-d&#333;
+            </small>
+          </span>
+        </a>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="#today" data-page="today"><span aria-hidden="true">&#8962;</span>Today</a>
+          <a href="#plans" data-page="plans"><span aria-hidden="true">&#10003;</span>Plans</a>
+          <a href="#habits" data-page="habits"><span aria-hidden="true">&#9676;</span>Habits</a>
+          <a href="#journal" data-page="journal"><span aria-hidden="true">&#9998;</span>Journal</a>
+          <a href="#growth" data-page="growth"><span aria-hidden="true">&#8599;</span>Growth</a>
+          <a href="#books" data-page="books"><span aria-hidden="true">&#9636;</span>Books</a>
+          <a href="#assistant" data-page="assistant"><span aria-hidden="true">&#10022;</span>Assistant</a>
+          <a href="#memory" data-page="memory"><span aria-hidden="true">&#9671;</span>Memory</a>
+          <a href="#settings" data-page="settings"><span aria-hidden="true">&#9881;</span>Settings</a>
+        </nav>
+        <div class="privacy-badge"><span></span> Data lives on this laptop</div>
+      </aside>
+      <button class="nav-scrim" id="nav-scrim" aria-label="Close navigation"></button>
+
+      <main>
+        <header class="topbar">
+          <button
+            class="menu-button"
+            id="menu-button"
+            aria-label="Toggle navigation"
+            aria-controls="app-sidebar"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">â˜°</span> Menu
+          </button>
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h1 id="page-title">Today</h1>
+          </div>
+          <button class="secondary" id="refresh-button">Refresh</button>
+        </header>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <section class="page active" data-page-panel="today">
+          <div class="hero card">
+            <div class="hero-copy">
+              <p class="eyebrow">Your Luminary focus</p>
+              <h2>Take one small step.</h2>
+              <div class="focus-callout">
+                <span>Todayâ€™s gentle priority</span>
+                <h3 id="focus-title">Choose one meaningful next step.</h3>
+                <p id="focus-note" class="muted">
+                  You do not need to solve your whole life today.
+                </p>
+              </div>
+              <a class="button-link hero-cta" href="#assistant">Talk to Emma <span aria-hidden="true">â†’</span></a>
+            </div>
+            <div class="hero-side">
+              <div class="sakura-panel" role="img" aria-label="Moonlit Sakura branches"></div>
+              <form id="capture-form" class="quick-capture">
+                <label for="capture-text">Quick capture</label>
+                <div class="input-row">
+                  <input
+                    id="capture-text"
+                    name="text"
+                    maxlength="2000"
+                    placeholder="Task, idea, or thought..."
+                    required
+                  />
+                  <select name="kind" aria-label="Capture type">
+                    <option value="inbox">Inbox</option>
+                    <option value="task">Task</option>
+                    <option value="idea">Idea</option>
+                    <option value="note">Note</option>
+                  </select>
+                  <button type="submit">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="stat-grid" id="today-stats"></div>
+          <div class="two-column">
+            <article class="card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Do next</p>
+                  <h2>Open tasks</h2>
+                </div>
+                <a href="#plans">View all</a>
+              </div>
+              <div id="today-tasks" class="stack"></div>
+            </article>
+            <article class="card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Keep the chain</p>
+                  <h2>Habits</h2>
+                </div>
+                <a href="#habits">Manage</a>
+              </div>
+              <div id="today-habits" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="plans">
+          <div class="two-column">
+            <article class="card">
+              <div class="section-heading">
+                <h2>Tasks</h2>
+                <button class="ghost" data-dialog="task-dialog">
+                  Add task
+                </button>
+              </div>
+              <div id="task-list" class="stack"></div>
+            </article>
+            <article class="card">
+              <div class="section-heading">
+                <h2>Goals</h2>
+                <button class="ghost" data-dialog="goal-dialog">
+                  Add goal
+                </button>
+              </div>
+              <div id="goal-list" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="habits">
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Consistency over perfection</p>
+                <h2>Your habits</h2>
+              </div>
+              <button data-dialog="habit-dialog">New habit</button>
+            </div>
+            <div id="habit-list" class="habit-grid"></div>
+          </article>
+        </section>
+
+        <section class="page" data-page-panel="journal">
+          <div class="two-column journal-layout">
+            <article class="card">
+              <p class="eyebrow">Private reflection</p>
+              <h2>Write without performing</h2>
+              <form id="journal-form" class="form-stack">
+                <label
+                  >Title
+                  <input
+                    name="title"
+                    maxlength="160"
+                    placeholder="Optional title"
+                /></label>
+                <div class="input-row">
+                  <label
+                    >Mood
+                    <select name="mood">
+                      <option value="">-</option>
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                    </select></label
+                  >
+                  <label
+                    >Energy
+                    <select name="energy">
+                      <option value="">-</option>
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                    </select></label
+                  >
+                </div>
+                <label
+                  >What is happening?
+                  <textarea
+                    name="body"
+                    rows="12"
+                    maxlength="20000"
+                    required
+                  ></textarea>
+                </label>
+                <label
+                  >Tags
+                  <input
+                    name="tags"
+                    placeholder="learning, family, relationship"
+                /></label>
+                <button type="submit">Save locally</button>
+                <p class="form-note">
+                  Journal text is excluded from AI context by default.
+                </p>
+              </form>
+            </article>
+            <article class="card">
+              <div class="section-heading"><h2>Recent entries</h2></div>
+              <div id="journal-list" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="growth">
+          <div class="three-column">
+            <article class="card">
+              <p class="eyebrow">Learning</p>
+              <h2>Log a session</h2>
+              <form id="learning-form" class="form-stack">
+                <label
+                  >Topic <input name="topic" maxlength="160" required
+                /></label>
+                <label
+                  >Minutes
+                  <input
+                    name="minutes"
+                    type="number"
+                    min="1"
+                    max="1440"
+                    value="25"
+                    required
+                /></label>
+                <label
+                  >What did you understand?
+                  <textarea name="notes" rows="4"></textarea>
+                </label>
+                <button type="submit">Log learning</button>
+              </form>
+            </article>
+            <article class="card">
+              <p class="eyebrow">Wellbeing</p>
+              <h2>Check in</h2>
+              <form id="wellbeing-form" class="form-stack">
+                <label
+                  >Sleep hours
+                  <input
+                    name="sleepHours"
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max="24"
+                /></label>
+                <div class="input-row">
+                  <label
+                    >Mood
+                    <input
+                      name="mood"
+                      type="number"
+                      min="1"
+                      max="5"
+                      value="3"
+                      required /></label
+                  ><label
+                    >Energy
+                    <input
+                      name="energy"
+                      type="number"
+                      min="1"
+                      max="5"
+                      value="3"
+                      required
+                  /></label>
+                </div>
+                <label
+                  >Stress (1-5)
+                  <input
+                    name="stress"
+                    type="number"
+                    min="1"
+                    max="5"
+                    value="3"
+                    required
+                /></label>
+                <label>Note <textarea name="note" rows="3"></textarea></label>
+                <button type="submit">Save check-in</button>
+              </form>
+            </article>
+            <article class="card">
+              <p class="eyebrow">Money</p>
+              <h2>Record money</h2>
+              <form id="finance-form" class="form-stack">
+                <label
+                  >Type
+                  <select name="kind">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                  </select></label
+                >
+                <label
+                  >Amount (MAD)
+                  <input
+                    name="amount"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    required
+                /></label>
+                <label
+                  >Label <input name="label" maxlength="120" required
+                /></label>
+                <label>Note <textarea name="notes" rows="3"></textarea></label>
+                <button type="submit">Save entry</button>
+              </form>
+            </article>
+          </div>
+          <article class="card">
+            <div class="section-heading"><h2>Recent growth activity</h2></div>
+            <div id="growth-list" class="stack"></div>
+          </article>
+        </section>
+
+        <section class="page" data-page-panel="books">
+          <div class="two-column book-layout">
+            <article class="card">
+              <p class="eyebrow">Private study library</p>
+              <h2>Import a book</h2>
+              <p class="muted">
+                Add a PDF, TXT, or Markdown file. The original and its searchable
+                text stay inside Ayoub OS on this laptop.
+              </p>
+              <form id="book-upload-form" class="form-stack">
+                <label
+                  >Book title
+                  <input
+                    name="title"
+                    maxlength="300"
+                    placeholder="Arabic or English title"
+                    required
+                /></label>
+                <label
+                  >Book file
+                  <input
+                    name="file"
+                    type="file"
+                    accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+                    required
+                /></label>
+                <button type="submit">Import locally</button>
+              </form>
+              <div id="book-progress" class="import-progress" hidden>
+                <strong id="book-progress-label">Preparing the book...</strong>
+                <progress id="book-progress-bar" max="100" value="0"></progress>
+              </div>
+              <p class="form-note">
+                Text PDFs import quickly. For scanned Arabic pages, Ayoub OS can
+                use local OCR. If a public Internet Archive OCR companion exists,
+                the app asks before downloading that public text.
+              </p>
+            </article>
+            <article class="card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Your sources</p>
+                  <h2>Books on this laptop</h2>
+                </div>
+              </div>
+              <div id="book-list" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="assistant">
+          <div class="assistant-workspace" id="assistant-workspace">
+            <aside
+              class="conversation-sidebar"
+              id="conversation-sidebar"
+              aria-label="Saved conversations"
+            >
+              <div class="conversation-sidebar-heading">
+                <div class="conversation-sidebar-heading-copy">
+                  <p class="eyebrow">Saved locally</p>
+                  <h2>Chats</h2>
+                </div>
+                <button
+                  id="conversation-sidebar-toggle"
+                  class="ghost conversation-sidebar-toggle"
+                  type="button"
+                  aria-expanded="true"
+                  title="Collapse saved chats"
+                >
+                  ?
+                </button>
+              </div>
+
+              <div class="conversation-sidebar-body">
+                <button
+                  id="sidebar-new-chat-button"
+                  class="secondary conversation-new-button"
+                  type="button"
+                  data-new-chat="true"
+                >
+                  + New chat
+                </button>
+
+                <div class="conversation-management-bar">
+                  <input
+                    id="conversation-search"
+                    type="search"
+                    placeholder="Search chats"
+                    autocomplete="off"
+                    aria-label="Search saved chats"
+                  />
+
+                  <button
+                    id="conversation-archive-toggle"
+                    class="ghost"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    Archived
+                  </button>
+                </div>
+
+
+                <div
+                  id="conversation-list"
+                  class="conversation-list"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </aside>
+
+            <article class="assistant-card card">
+
+              <!-- E13_13_LUMINARY_PORTRAIT_GALLERY -->
+              <section
+                class="luminary-gallery-shell"
+                id="luminary-roster-shell"
+                aria-label="J&#363;y&#333;-d&#333; Ten Luminaries"
+              >
+                <div class="luminary-gallery-heading">
+                  <div class="luminary-gallery-title">
+                    <span class="luminary-gallery-kicker">THE HALL</span>
+                    <div>
+                      <strong>&#21313;&#26332;&#22530;</strong>
+                      <small>J&#363;y&#333;-d&#333; / Ten Luminaries</small>
+                    </div>
+                  </div>
+
+                  <span class="luminary-roster-state">
+                    7 active / 3 sealed
+                  </span>
+                </div>
+
+                <div
+                  class="luminary-gallery"
+                  id="luminary-roster"
+                  aria-label="Ten Luminaries"
+                >
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="emma"
+                    data-mode="assistant"
+                    data-status="active"
+                    style="--luminary-color:#d96a9e"
+                    title="Emma - General companion"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/emma.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Emma</strong>
+                      <small>General companion</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="fujioka"
+                    data-mode="librarian"
+                    data-status="active"
+                    style="--luminary-color:#4f8f72"
+                    title="Fujioka - Research and retrieval"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/fujioka.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Fujioka</strong>
+                      <small>Research &amp; retrieval</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="isshin"
+                    data-mode="teacher"
+                    data-status="active"
+                    style="--luminary-color:#c89b3c"
+                    title="Isshin - Deep teaching and mastery"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/isshin.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Isshin</strong>
+                      <small>Teaching &amp; mastery</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="hanbei"
+                    data-mode="practice"
+                    data-status="active"
+                    style="--luminary-color:#a84a4a"
+                    title="Hanbei - Practice and quizzes"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/hanbei.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Hanbei</strong>
+                      <small>Practice &amp; quizzes</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="kuro"
+                    data-mode="planner"
+                    data-status="active"
+                    style="--luminary-color:#7096c8"
+                    title="Kuro - Planning and decisions"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/kuro.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Kuro</strong>
+                      <small>Planning &amp; decisions</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="tengu"
+                    data-mode="challenge"
+                    data-status="active"
+                    style="--luminary-color:#c63232"
+                    title="Tengu - Challenge and objectives"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/tengu.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Tengu</strong>
+                      <small>Challenge &amp; objectives</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card"
+                    data-luminary="sculptor"
+                    data-mode="explainer"
+                    data-status="active"
+                    style="--luminary-color:#b1aaa4"
+                    title="Sculptor - Builder and technical"
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/sculptor.png" alt="" />
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Sculptor</strong>
+                      <small>Builder &amp; technical</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card sealed"
+                    data-luminary="wolf"
+                    data-status="future"
+                    style="--luminary-color:#78aebe"
+                    title="Wolf - Future Luminary"
+                    aria-disabled="true"
+                    disabled
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/wolf.png" alt="" />
+                      <span class="luminary-seal">SEALED</span>
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Wolf</strong>
+                      <small>Execution</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card sealed"
+                    data-luminary="owl"
+                    data-status="future"
+                    style="--luminary-color:#755478"
+                    title="Owl - Future Luminary"
+                    aria-disabled="true"
+                    disabled
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/owl.png" alt="" />
+                      <span class="luminary-seal">SEALED</span>
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Owl</strong>
+                      <small>Audit &amp; review</small>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="luminary-token luminary-card sealed"
+                    data-luminary="divine-child"
+                    data-status="future"
+                    style="--luminary-color:#d7e4cf"
+                    title="Divine Child - Future Luminary"
+                    aria-disabled="true"
+                    disabled
+                  >
+                    <span class="luminary-portrait-frame">
+                      <img src="assets/personas/divine-child.png" alt="" />
+                      <span class="luminary-seal">SEALED</span>
+                    </span>
+                    <span class="luminary-card-copy">
+                      <strong>Divine Child</strong>
+                      <small>Synthesis</small>
+                    </span>
+                  </button>
+
+                </div>
+              </section>
+
+              <div
+                class="assistant-top-shell"
+                id="assistant-top-shell"
+              >
+                <div class="assistant-heading">
+                  <div class="persona-control">
+                    <button
+                      id="assistant-persona-trigger"
+                      class="persona-trigger"
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-controls="assistant-persona-picker"
+                      title="Choose companion"
+                    >
+                      <img
+                        id="assistant-persona-portrait"
+                        class="emma-portrait"
+                        src="assets/personas/emma.png"
+                        alt="Emma"
+                      />
+                      <span class="persona-trigger-copy">
+                        <strong id="assistant-persona-name">Emma</strong>
+                        <small id="assistant-persona-role">General companion</small>
+                      </span>
+                    </button>
+
+                    <div
+                      id="assistant-persona-picker"
+                      class="persona-picker"
+                      role="menu"
+                      aria-label="Choose your companion"
+                      hidden
+                    >
+                      <button type="button" role="menuitemradio"
+                        aria-checked="true" data-persona-mode="assistant">
+                        <img src="assets/personas/emma.png" alt="" />
+                        <span><strong>Emma</strong><small>General companion</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="librarian">
+                        <img src="assets/personas/fujioka.png" alt="" />
+                        <span><strong>Fujioka</strong><small>Research &amp; retrieval</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="teacher">
+                        <img src="assets/personas/isshin.png" alt="" />
+                        <span><strong>Isshin</strong><small>Deep teaching &amp; mastery</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="practice">
+                        <img src="assets/personas/hanbei.png" alt="" />
+                        <span><strong>Hanbei</strong><small>Practice &amp; quizzes</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="planner">
+                        <img src="assets/personas/kuro.png" alt="" />
+                        <span><strong>Kuro</strong><small>Planning &amp; decisions</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="challenge">
+                        <img src="assets/personas/tengu.png" alt="" />
+                        <span><strong>Tengu</strong><small>Challenge &amp; objectives</small></span>
+                      </button>
+
+                      <button type="button" role="menuitemradio"
+                        aria-checked="false" data-persona-mode="explainer">
+                        <img src="assets/personas/sculptor.png" alt="" />
+                        <span><strong>Sculptor</strong><small>Builder &amp; technical</small></span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="assistant-heading-copy">
+                    <p class="eyebrow">
+                      Emma ? gentle assistant
+                    </p>
+                    <h2>Your private thinking partner</h2>
+                    <p class="muted assistant-presence">
+                      Here to listen, study, and take one step
+                      at a time.
+                    </p>
+
+                    <p
+                      class="assistant-conversation"
+                      aria-live="polite"
+                    >
+                      <span
+                        id="assistant-conversation-label"
+                      >
+                        Conversation
+                      </span>
+                      <strong
+                        id="assistant-conversation-title"
+                        dir="auto"
+                      >
+                        General Assistant chat
+                      </strong>
+                    </p>
+                  </div>
+
+                  <div class="assistant-heading-actions">
+                    <button
+                      id="assistant-source-toggle"
+                      class="ghost"
+                      type="button"
+                      aria-expanded="true"
+                    >
+                      Source
+                    </button>
+                    <label
+                      class="assistant-mode-picker persona-mode-compat"
+                      title="Conversation persona compatibility state"
+                      aria-hidden="true"
+                    >
+                      <span>Mode</span>
+                      <select
+                        id="assistant-mode"
+                        aria-label="Conversation mode"
+                        tabindex="-1"
+                      >
+                        <option value="assistant">Assistant</option>
+                        <option value="librarian">Librarian</option>
+                        <option value="explainer">Explainer</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="practice">Practice</option>
+                        <option value="planner">Planner</option>
+                        <option value="challenge">Challenge</option>
+                      </select>
+                    </label>
+
+
+                    <button
+                      id="assistant-focus-toggle"
+                      class="ghost"
+                      type="button"
+                      aria-pressed="false"
+                    >
+                      Focus
+                    </button>
+
+                    <button
+                      id="new-chat-button"
+                      class="ghost assistant-clear"
+                      type="button"
+                      data-new-chat="true"
+                    >
+                      New general chat
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="assistant-source-panel"
+                  class="assistant-source-panel"
+                >
+                  <div class="assistant-source-summary">
+                    <span>Current source</span>
+                    <strong
+                      id="assistant-source-name"
+                      dir="auto"
+                    >
+                      General
+                    </strong>
+                  </div>
+
+                  <label class="assistant-book-picker">
+                    Study source
+                    <select id="assistant-book-context">
+                      <option value="">
+                        No uploaded book selected
+                      </option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div
+                id="chat"
+                class="chat"
+                aria-live="polite"
+              ></div>
+
+              <div
+                id="assistant-composer-shell"
+                class="assistant-composer-shell"
+              >
+                <div class="assistant-composer-heading">
+                  <span>Message Emma</span>
+
+                  <span
+                    id="assistant-save-status"
+                    class="assistant-save-status"
+                    role="status"
+                    aria-live="polite"
+                    data-state="saved"
+                  >
+                    Saved locally
+                  </span>
+                  <button
+                    id="assistant-composer-toggle"
+                    class="ghost"
+                    type="button"
+                    aria-expanded="true"
+                  >
+                    Minimize
+                  </button>
+                </div>
+<form id="chat-form" class="chat-form">
+                  <textarea
+                    name="message"
+                    rows="3"
+                    maxlength="4000"
+                    placeholder="What is on your mind?"
+                    data-native-context-menu="true"
+                    required
+                  ></textarea>
+                  <button type="submit">
+                    Ask privately
+                  </button>
+                </form>
+              </div>
+
+              <p class="form-note">
+                Chat history stays in your laptop database.
+                Personal memories still require your approval.
+                This is not emergency, medical, legal, or
+                financial care.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="memory">
+          <div class="two-column">
+            <article class="card">
+              <p class="eyebrow">You stay in control</p>
+              <h2>Propose a memory</h2>
+              <p class="muted">
+                A proposed fact is invisible to the AI until you approve it.
+              </p>
+              <form id="memory-form" class="form-stack">
+                <label
+                  >Category
+                  <input
+                    name="category"
+                    placeholder="learning, preference, goal..."
+                /></label>
+                <label
+                  >Fact <textarea name="fact" rows="5" required></textarea>
+                </label>
+                <label class="check-row"
+                  ><input name="approved" type="checkbox" /> Approve
+                  immediately</label
+                >
+                <button type="submit">Save memory</button>
+              </form>
+            </article>
+            <article class="card">
+              <div class="section-heading"><h2>Memory control</h2></div>
+              <div id="memory-list" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="settings">
+          <div class="settings-grid">
+            <article class="card personalization-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Make this space yours</p>
+                  <h2>Personalization</h2>
+                </div>
+                <span class="preference-version">Local preference Â· v1</span>
+              </div>
+              <div class="personalization-layout">
+                <form id="personalization-form" class="personalization-form">
+                  <label
+                    >Theme
+                    <select name="theme">
+                      <option value="emma-sakura">Juyodo Adaptive Night</option>
+                      <option value="ayoub-midnight">Ayoub Midnight</option>
+                    </select>
+                  </label>
+                  <label class="toggle-row">
+                    <span>
+                      <strong>Ambient animation</strong>
+                      <small>Gentle and never over controls</small>
+                    </span>
+                    <input name="petalsEnabled" type="checkbox" role="switch" />
+                  </label>
+                  <label
+                    >Background intensity
+                    <select name="backgroundIntensity">
+                      <option value="soft">Soft</option>
+                      <option value="normal">Normal</option>
+                      <option value="strong">Strong</option>
+                    </select>
+                  </label>
+                  <label
+                    >Text size
+                    <select name="textSize">
+                      <option value="compact">Compact</option>
+                      <option value="comfortable">Comfortable</option>
+                      <option value="large">Large</option>
+                    </select>
+                  </label>
+                  <label
+                    >Card density
+                    <select name="cardDensity">
+                      <option value="compact">Compact</option>
+                      <option value="comfortable">Comfortable</option>
+                    </select>
+                  </label>
+                  <div class="personalization-actions">
+                    <button type="submit">Save</button>
+                    <button type="button" class="secondary" id="personalization-cancel">Cancel</button>
+                    <button type="button" class="ghost" id="personalization-defaults">Restore defaults</button>
+                  </div>
+                  <p class="form-note" id="personalization-status" role="status">
+                    Preview changes live, then save them on this browser.
+                  </p>
+                </form>
+                <div class="personalization-preview" id="personalization-preview" aria-label="Live personalization preview">
+                  <div class="preview-rail"><span>æ¡œ</span><i></i><i></i><i></i></div>
+                  <div class="preview-content">
+                    <p class="eyebrow">Live preview</p>
+                    <div class="preview-hero">
+                      <strong>Take one small step.</strong>
+                      <span>Your companion is beside you.</span>
+                    </div>
+                    <div class="preview-row"><i></i><i></i><i></i></div>
+                    <div class="preview-message">A gentle plan can still be a strong plan.</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <p class="eyebrow">Privacy</p>
+              <h2>Local-first settings</h2>
+              <p>
+                By default, the server listens only on <code>127.0.0.1</code>.
+                Your SQLite database lives inside <code>server/data</code>.
+              </p>
+              <p>
+                Only enable local-network mode when you want the mobile
+                companion to connect on trusted Wi-Fi.
+              </p>
+            </article>
+            <article class="card">
+              <p class="eyebrow">Ownership</p>
+              <h2>Export your information</h2>
+              <p>
+                Your data is yours. Download a readable JSON copy whenever you
+                want.
+              </p>
+              <a class="button-link" href="/api/export"
+                >Download local export</a
+              >
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="task-dialog">
+      <form method="dialog" class="form-stack" id="task-form">
+        <div class="section-heading">
+          <h2>Add task</h2>
+          <button value="cancel" class="ghost">Close</button>
+        </div>
+        <label>Title <input name="title" maxlength="160" required /></label
+        ><label
+          >Priority
+          <select name="priority">
+            <option>low</option>
+            <option selected>medium</option>
+            <option>high</option>
+          </select></label
+        ><label>Due date <input name="dueDate" type="date" /></label
+        ><label>Notes <textarea name="notes" rows="4"></textarea></label
+        ><button type="submit" value="default">Create task</button>
+      </form>
+    </dialog>
+    <dialog id="goal-dialog">
+      <form method="dialog" class="form-stack" id="goal-form">
+        <div class="section-heading">
+          <h2>Add goal</h2>
+          <button value="cancel" class="ghost">Close</button>
+        </div>
+        <label>Goal <input name="title" maxlength="180" required /></label
+        ><label
+          >Why does it matter? <textarea name="why" rows="3"></textarea></label
+        ><label
+          >Smallest next step <input name="nextStep" maxlength="500" /></label
+        ><label>Deadline <input name="deadline" type="date" /></label
+        ><button type="submit" value="default">Create goal</button>
+      </form>
+    </dialog>
+    <dialog id="habit-dialog">
+      <form method="dialog" class="form-stack" id="habit-form">
+        <div class="section-heading">
+          <h2>Add habit</h2>
+          <button value="cancel" class="ghost">Close</button>
+        </div>
+        <label>Name <input name="name" maxlength="100" required /></label
+        ><label
+          >Target each week
+          <input
+            name="targetPerWeek"
+            type="number"
+            min="1"
+            max="7"
+            value="4"
+            required /></label
+        ><button type="submit" value="default">Create habit</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

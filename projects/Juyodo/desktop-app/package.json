@@ -1,0 +1,22 @@
+{
+  "name": "desktop-app",
+  "version": "1.0.0",
+  "description": "Emma desktop shell for the existing private Ayoub OS installation",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "build:win": "node scripts/build-win.cjs",
+    "inspect:artifact": "node scripts/inspect-artifact.cjs"
+  },
+  "keywords": [],
+  "author": "Ayoub",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron/asar": "4.3.0",
+    "electron": "44.4.1",
+    "electron-builder": "26.15.3"
+  },
+  "private": true
+}

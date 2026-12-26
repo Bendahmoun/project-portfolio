@@ -1,0 +1,10 @@
+{
+  "name": "kokoro-second-brain",
+  "productName": "Kokoro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ayoub's shared Second Brain desktop app",
+  "main": "main.cjs",
+  "scripts": {"start": "electron .", "test": "node --test tests/*.test.cjs"},
+  "devDependencies": {"electron": "44.7.0"}
+}

@@ -1,0 +1,38 @@
+name: Kizuna
+options:
+  bundleIdPrefix: local.ayoub.kizuna
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    DEVELOPMENT_TEAM: ''
+    KIZUNA_APP_GROUP: group.local.ayoub.kizuna
+targets:
+  Kizuna:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.ayoub.kizuna.ios
+        TARGETED_DEVICE_FAMILY: '1'
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Kizuna.entitlements
+    dependencies:
+      - target: KizunaSafari
+  KizunaSafari:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension
+        excludes: [Resources]
+      - path: Shared
+      - path: Extension/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.ayoub.kizuna.ios.safari
+        INFOPLIST_FILE: Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Kizuna.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES

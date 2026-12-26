@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bouzid
+    runtime: node
+    plan: free
+    buildCommand: node scripts/build-hosting.mjs
+    startCommand: npm --prefix backend run start:production
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

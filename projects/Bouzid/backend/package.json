@@ -1,0 +1,28 @@
+{
+  "name": "bouzid-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit false --outDir .test-build && node --test ../tests/catalog-api.test.mjs ../tests/catalog-manage.test.mjs ../tests/catalog-validation.test.mjs ../tests/stock-receipts.test.mjs ../tests/worker-workspace.test.mjs ../tests/access-scopes.test.mjs ../tests/users.test.mjs ../tests/shop-sales.test.mjs ../tests/shop-returns.test.mjs ../tests/hosting.test.mjs ../tests/storefront.test.mjs ../tests/storefront-success.test.mjs ../tests/order-alerts.test.mjs && node --import tsx --test ../tests/dashboard-render.test.mjs ../tests/stock-offline.test.mjs ../tests/worker-offline.test.mjs ../tests/storefront-categories.test.mjs ../tests/storefront-filtering.test.mjs ../tests/storefront-phone.test.mjs ../tests/photo-resize.test.mjs",
+    "build": "tsc --noEmit false --outDir dist",
+    "start:production": "node dist/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "postgres": "^3.4.7",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

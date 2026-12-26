@@ -1,0 +1,17 @@
+{
+  "name": "ayoub-os-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/src/server.js",
+    "seed": "node server/src/seed.js",
+    "backup": "node server/src/backup.js",
+    "discord:install": "npm --prefix discord-bot install",
+    "discord:register": "npm --prefix discord-bot run register",
+    "discord:start": "npm --prefix discord-bot start",
+    "test": "node --test server/tests/*.test.js discord-bot/tests/*.test.js mobile-app/tests/*.test.js desktop-app/tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

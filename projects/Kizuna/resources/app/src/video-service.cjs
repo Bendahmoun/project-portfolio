@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {normalizeUrl,safeQuality}=require('./core');
+const {mediaKind}=require('./browser-support');
+function canonical(raw){const u=new URL(normalizeUrl(raw));u.hash='';return u.href;}
+function identity(url,options={},context=null){return crypto.createHash('sha256').update(JSON.stringify([canonical(context?.preferPage?url:context?.mediaUrl||url),options.mode||'video',options.format||'mp4',options.quality||'best',!!options.playlist])).digest('hex');}
+function hostname(raw){let value=String(raw||'').trim();if(!/^https?:\/\//i.test(value))value='https://'+value;const u=new URL(normalizeUrl(value));if(u.pathname!=='/'||u.search||u.hash)throw userError('Enter a website address without a page path.');return u.hostname.toLowerCase();}
+function userError(message){const e=new Error(message);e.userAction=true;return e;}
+function atomic(file,value){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file+'.tmp',JSON.stringify(value,null,2));fs.renameSync(file+'.tmp',file);}
+class VideoService{
+ constructor({data,manager,onChange=()=>{}}){Object.assign(this,{data,manager,onChange});this.file=path.join(data,'video-preferences.json');this.records=new Map();this.autoSeen=new Set();this.processing=new Set();this.pending=[];this.workers=0;this.closed=false;this.prefs={sites:[],quality:'best',format:'mp4',concurrency:2};try{const saved=JSON.parse(fs.readFileSync(this.file,'utf8'));this.prefs=this.validate(saved);}catch{}this.manager.concurrency=this.prefs.concurrency;}
+ validate(value){if(!value||!Array.isArray(value.sites)||value.sites.length>100)throw userError('Choose up to 100 websites.');const sites=value.sites.map(s=>{if(!s||typeof s.host!=='string'||!s.host.trim())throw userError('Enter a website hostname.');return{host:hostname(s.host),monitor:s.monitor===true,auto:s.monitor===true&&s.auto===true};});if(new Set(sites.map(s=>s.host)).size!==sites.length)throw userError('Each website should appear once.');return{sites,quality:safeQuality(value.quality),format:['mp4','webm','mkv'].includes(value.format)?value.format:'mp4',concurrency:Math.max(1,Math.min(3,Math.floor(Number(value.concurrency)||2)))};}
+ policy(raw){try{return this.prefs.sites.find(s=>s.host===new URL(raw).hostname.toLowerCase())||{monitor:false,auto:false};}catch{return{monitor:false,auto:false};}}
+ configure(value){const next=this.validate(value);atomic(this.file,next);this.prefs=next;this.manager.concurrency=next.concurrency;this.manager.pump();for(const[id,r]of this.records)if(!this.policy(r.pageUrl).monitor)this.records.delete(id);this.onChange(this.snapshot());return this.snapshot();}
+ snapshot(){return{preferences:this.prefs,detections:[...this.records.values()].map(({context,...r})=>({...r,host:new URL(r.pageUrl).hostname,mediaHost:new URL(context.mediaUrl).hostname,pageUrl:r.pageUrl.split('?')[0]}))};}
+ observe(context){if(this.closed||!this.policy(context.pageUrl).monitor)return null;let pageUrl,mediaUrl;try{pageUrl=normalizeUrl(context.pageUrl);mediaUrl=canonical(context.mediaUrl);}catch{return null;}const kind=context.kind||mediaKind(mediaUrl);if(!['Video','HLS stream','DASH stream','Page video','Audio'].includes(kind))return null;const key=identity(pageUrl,{},context);let record=[...this.records.values()].find(r=>r.key===key);if(record)return record;
+  record={id:crypto.randomUUID(),key,title:String(context.title||'Detected video').slice(0,300),kind,pageUrl,createdAt:Date.now(),status:'Ready to choose quality',context:{...context,pageUrl,mediaUrl}};this.records.set(record.id,record);if(this.records.size>160)this.records.delete(this.records.keys().next().value);this.onChange(this.snapshot());
+  if(this.policy(pageUrl).auto&&kind!=='Audio'&&!this.autoSeen.has(key)){this.autoSeen.add(key);if(this.autoSeen.size>5000)this.autoSeen.delete(this.autoSeen.values().next().value);this.pending.push(record);this.drain();}return record;
+ }
+ drain(){if(this.closed)return;while(this.workers<2&&this.pending.length){const record=this.pending.shift();this.workers++;void this.automatic(record).finally(()=>{this.workers--;this.drain();});}}
+ async automatic(record){if(!this.policy(record.pageUrl).auto)return;this.processing.add(record.id);record.status='Checking public video…';this.onChange(this.snapshot());try{const context={...record.context,publicOnly:true},options={mode:'video',format:this.prefs.format,quality:this.prefs.quality,browser:'',playlist:false};const info=await this.manager.metadata(record.pageUrl,options,context);if(this.closed||!this.policy(record.pageUrl).auto)return;const jobs=this.manager.enqueue(record.pageUrl,options,info,context);record.status=jobs[0]?.state==='complete'?'Already in your library':'Added to downloads';}catch(e){const {classifyFailure}=require('./core');record.status=classifyFailure(e).text;}finally{this.processing.delete(record.id);this.onChange(this.snapshot());}}
+ context(id){const r=this.records.get(id);if(!r)throw userError('This detection expired. Revisit the page and play it again.');return{...r.context};}
+ clear(){this.records.clear();this.onChange(this.snapshot());return this.snapshot();}
+ close(){this.closed=true;this.pending=[];this.records.clear();}
+}
+module.exports={VideoService,identity,canonical,hostname,atomic,userError};

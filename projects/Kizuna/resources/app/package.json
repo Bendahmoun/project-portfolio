@@ -1,0 +1,15 @@
+{
+  "name": "kizuna",
+  "productName": "Kizuna 絆",
+  "version": "0.3.0",
+  "description": "Your media. Your devices. One little world.",
+  "main": "main.js",
+  "license": "GPL-3.0",
+  "author": "Ayoub",
+  "scripts": {
+    "test": "node tests/run.cjs",
+    "test:integration": "node --test tests/kizuna.test.cjs",
+    "test:video": "node --test tests/video.test.cjs",
+    "build:share": "dotnet publish native/share/Kizuna.Share.csproj -c Release -r win-x64 --self-contained true -o tools/kizuna-share"
+  }
+}

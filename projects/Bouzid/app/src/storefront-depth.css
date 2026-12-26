@@ -1,0 +1,220 @@
+/* BOUZID storefront — "less white" depth layer.
+   Loaded LAST from storefront.tsx. To revert the whole look, remove that one import.
+   Scope: home page only (.bc-theme-home) so the collection worlds keep their own themes. */
+
+.bc-theme-home {
+  --bz-linen: #e4eadc;   /* page background (warm, clearly not white) */
+  --bz-paper: #f0f4ea;   /* cards and inputs sitting on linen */
+  --bz-sand: #d6dfc9;    /* quiet band */
+  --bz-sage: #cddbc0;    /* soft green panels */
+  --bz-forest: #1f3d30;  /* deep green bands */
+  --bz-moss: #3a6350;    /* mid green (same as the hero) */
+  --bz-on-forest: #f2ecdc;
+  --bz-on-forest-soft: #c9d8bd;
+  --bc-bg: var(--bz-linen);
+  --bc-line: #c3d0b5;
+  background: var(--bz-linen);
+}
+body { background: #e4eadc; }
+
+/* Top ribbon + header */
+.bc-theme-home .bc-whisper { background: var(--bz-forest); color: var(--bz-on-forest); }
+.bc-theme-home .bc-header { background: transparent; }
+.bc-theme-home .bc-audience-nav {
+  background: var(--bz-paper);
+  box-shadow: 0 10px 24px -16px #1f3d3066;
+}
+
+/* Collection cards (existing rules use !important, so this layer does too) */
+.bc-theme-home .bc-collection-card {
+  background: var(--bz-paper) !important;
+  border-color: var(--bc-line) !important;
+  box-shadow: 0 22px 44px -30px #1f3d3080;
+}
+.bc-theme-home .bc-collection-card:nth-child(even) { background: var(--bz-sage) !important; border-color: var(--bc-line) !important; }
+.bc-theme-home .bc-card-cta { background: #f6f1e4e6; }
+
+/* Catalogue: filters, photo wells, tags */
+.bc-theme-home .bz-filter-panel { background: var(--bz-paper); border: 1px solid var(--bc-line); }
+.bc-theme-home select,
+.bc-theme-home input { background: var(--bz-paper); }
+.bc-theme-home .bz-product-photo { background: var(--bz-sage); }
+.bc-theme-home .bz-photo-placeholder { background: var(--bz-sage); color: #3f5a3c; }
+.bc-theme-home .bz-product-tag { background: #f3eddfee; }
+.bc-theme-home .bz-product-arrow { background: var(--bz-paper); }
+
+/* Concept preview cards were pure white */
+.bc-theme-home .bc-preview-card { background: var(--bz-paper); border-color: var(--bc-line); }
+.bc-theme-home .bc-preview-photo { background: var(--bz-paper); }
+.bc-theme-home .bc-preview-photo img { mix-blend-mode: multiply; }
+
+/* How to order: a sand card instead of an open white band */
+.bc-theme-home .bc-how {
+  background: var(--bz-sand);
+  border: 0;
+  margin: 22px 6%;
+  padding: 40px 5%;
+  border-radius: 38px;
+}
+
+/* Shopping help: mid green band (same green as the hero), footer below is the deepest */
+.bc-theme-home .bz-shopping-help {
+  background: var(--bz-moss);
+  color: var(--bz-on-forest);
+}
+.bc-theme-home .bz-shopping-help h2,
+.bc-theme-home .bz-shopping-help p,
+.bc-theme-home .bz-shopping-help a,
+.bc-theme-home .bz-shopping-help summary,
+.bc-theme-home .bz-shopping-help li,
+.bc-theme-home .bz-shopping-help svg { color: var(--bz-on-forest); }
+.bc-theme-home .bz-shopping-help .bc-kicker { color: var(--bz-on-forest-soft); }
+.bc-theme-home .bz-shopping-help .bz-help-item { border-color: #f2ecdc2e; }
+
+/* Footer: deep green card */
+.bc-theme-home .bc-footer {
+  background: var(--bz-forest);
+  color: var(--bz-on-forest);
+  margin: 22px 12px 12px;
+  padding: 34px 5%;
+  border-radius: 38px;
+}
+.bc-theme-home .bc-footer a,
+.bc-theme-home .bc-footer strong,
+.bc-theme-home .bc-footer p,
+.bc-theme-home .bc-footer span { color: var(--bz-on-forest); }
+
+/* Gentle scroll reveal, only where the browser supports it and motion is welcome */
+@keyframes bz-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bz-store .bz-grid > *,
+    .bz-store .bc-style-grid > *,
+    .bc-theme-home .bc-steps > * {
+      animation: bz-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* ---- Category pages: soft tinted backgrounds instead of near-white ----
+   (the dark Classic and Sport worlds keep their own look) */
+.bc-theme-women  { --bc-bg:#e4eadc; --bc-surface:#d6e0cb; --bc-line:#c3d0b5; --bc-border:#c3d0b5; --bc-muted:#566050; --bz-glow:#ffffff8c; }
+.bc-theme-casual { --bc-bg:#ebe2cf; --bc-surface:#e0d5bb; --bc-line:#d3c6a8; --bc-border:#d3c6a8; --bc-muted:#5a604a; --bz-glow:#fff6dc99; }
+.bc-theme-kids   { --bc-bg:#dcebee; --bc-surface:#cde2e6; --bc-line:#b8d3d9; --bc-border:#b8d3d9; --bc-muted:#3d6274; --bz-glow:#ffffff8c; }
+.bc-theme-classic { --bz-glow:#d8b58538; }
+.bc-theme-sport   { --bz-glow:#ff995e30; }
+.bc-theme-women .bc-whisper,
+.bc-theme-casual .bc-whisper,
+.bc-theme-kids .bc-whisper { background: var(--bc-surface); }
+
+/* Mouse-following glow on the style cards, same idea as the home collection cards */
+.bc-style-card { isolation: isolate; }
+.bc-style-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background: radial-gradient(420px circle at var(--pointer-x, 65%) var(--pointer-y, 50%), var(--bz-glow, #ffffff66), transparent 72%);
+  opacity: 0; transition: opacity .45s; pointer-events: none;
+}
+.bc-style-card:hover::before { opacity: 1; }
+
+/* Women hero was a near-white block: tint it and let the photo's light backdrop blend in */
+.bc-world-women { background: #d3ddc8; overflow: hidden; }
+.bc-world-women .bc-world-decoration::before,
+.bc-world-women .bc-world-decoration::after {
+  background: linear-gradient(125deg, transparent 30%, #ffffff66 48%, #c4cfb93b 51%, #ffffff4d 57%, transparent 70%);
+}
+.bc-world-women .bc-world-visual img,
+.bc-theme-women .bc-style-thumb img { mix-blend-mode: multiply; }
+.bc-world-women .bc-world-caption { background: #f2f5ecd0; }
+
+/* ---- Drawn leaves: light SVG sprays in the corners of a few calm sections ---- */
+.bc-world-women, .bc-world-casual, .bc-theme-home .bc-how, .bc-theme-home .bz-shopping-help { position: relative; overflow: hidden; }
+.bc-world-women::before, .bc-world-women::after,
+.bc-world-casual::before, .bc-world-casual::after,
+.bc-theme-home .bc-how::before, .bc-theme-home .bc-how::after,
+.bc-theme-home .bz-shopping-help::before, .bc-theme-home .bz-shopping-help::after {
+  content: ''; position: absolute; width: 190px; height: 228px; pointer-events: none; z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M10 236 C58 174 92 112 152 20' fill='none' stroke='%23355948' stroke-width='2.4' stroke-linecap='round' stroke-opacity='.38'/%3E%3Cpath d='M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z' transform='translate%2824 204%29 rotate%28-105%29' fill='%23355948'/%3E%3Cpath d='M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z' transform='translate%2824 204%29 rotate%28-10%29' fill='%23355948'/%3E%3Cpath d='M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z' transform='translate%2846 172%29 rotate%28-103%29' fill='%23355948'/%3E%3Cpath d='M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z' transform='translate%2846 172%29 rotate%28-12%29' fill='%23355948'/%3E%3Cpath d='M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z' transform='translate%2868 142%29 rotate%28-101%29' fill='%23355948'/%3E%3Cpath d='M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z' transform='translate%2868 142%29 rotate%28-14%29' fill='%23355948'/%3E%3Cpath d='M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z' transform='translate%2892 110%29 rotate%28-99%29' fill='%23355948'/%3E%3Cpath d='M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z' transform='translate%2892 110%29 rotate%28-16%29' fill='%23355948'/%3E%3Cpath d='M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z' transform='translate%28116 76%29 rotate%28-97%29' fill='%23355948'/%3E%3Cpath d='M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z' transform='translate%28116 76%29 rotate%28-18%29' fill='%23355948'/%3E%3Cpath d='M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z' transform='translate%28140 44%29 rotate%28-95%29' fill='%23355948'/%3E%3Cpath d='M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z' transform='translate%28140 44%29 rotate%28-20%29' fill='%23355948'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .16;
+}
+.bc-world-women::before, .bc-world-casual::before,
+.bc-theme-home .bc-how::before, .bc-theme-home .bz-shopping-help::before { top: -26px; left: -20px; transform: rotate(18deg); }
+.bc-world-women::after, .bc-world-casual::after,
+.bc-theme-home .bc-how::after, .bc-theme-home .bz-shopping-help::after { bottom: -30px; right: -18px; transform: rotate(198deg); }
+.bc-theme-home .bz-shopping-help::before, .bc-theme-home .bz-shopping-help::after { filter: brightness(2.6); opacity: .14; }
+@media (max-width: 700px) {
+  .bc-world-women::before, .bc-world-women::after, .bc-world-casual::before, .bc-world-casual::after,
+  .bc-theme-home .bc-how::before, .bc-theme-home .bc-how::after,
+  .bc-theme-home .bz-shopping-help::before, .bc-theme-home .bz-shopping-help::after { width: 120px; height: 144px; }
+}
+
+/* ---- Watercolor page background: soft green washes and paper grain ---- */
+.bc-page.bc-theme-home, .bc-page.bc-theme-women, .bc-page.bc-theme-casual {
+  background-color: var(--bc-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0042' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.42  0 0 0 0 0.30  0 0 0 1.1 -0.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.5 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  background-repeat: repeat, repeat;
+  background-size: 900px 900px, 300px 300px;
+  isolation: isolate;
+}
+@media (max-width: 700px) {
+  .bc-page.bc-theme-home, .bc-page.bc-theme-women, .bc-page.bc-theme-casual { background-size: 700px 700px, 300px 300px; }
+}
+
+/* Two leaf sprays fixed to the screen edges. They are real elements (see storefront.tsx)
+   so they can sway on the graphics card without repainting the page. */
+.bz-leaf { display: none; }
+.bc-theme-home .bz-leaf, .bc-theme-women .bz-leaf, .bc-theme-casual .bz-leaf {
+  display: block; position: fixed; z-index: -1; pointer-events: none;
+  width: 230px; height: 276px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M10 236 C58 174 92 112 152 20' fill='none' stroke='%233a6350' stroke-width='2.4' stroke-linecap='round' stroke-opacity='.38'/%3E%3Cpath d='M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z' transform='translate%2824 204%29 rotate%28-105%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z' transform='translate%2824 204%29 rotate%28-10%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z' transform='translate%2846 172%29 rotate%28-103%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z' transform='translate%2846 172%29 rotate%28-12%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z' transform='translate%2868 142%29 rotate%28-101%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z' transform='translate%2868 142%29 rotate%28-14%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z' transform='translate%2892 110%29 rotate%28-99%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z' transform='translate%2892 110%29 rotate%28-16%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z' transform='translate%28116 76%29 rotate%28-97%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z' transform='translate%28116 76%29 rotate%28-18%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z' transform='translate%28140 44%29 rotate%28-95%29' fill='%233a6350' fill-opacity='.38'/%3E%3Cpath d='M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z' transform='translate%28140 44%29 rotate%28-20%29' fill='%233a6350' fill-opacity='.38'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.bz-leaf-a { top: 60px; left: -40px; }
+.bz-leaf-b { bottom: -50px; right: -40px; transform: rotate(180deg); }
+@media (max-width: 700px) { .bz-leaf { width: 130px !important; height: 156px !important; } }
+
+/* ---- Kids: same watercolor page, in soft blue ---- */
+.bc-page.bc-theme-kids {
+  background-color: var(--bc-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27900%27 height=%27900%27%3E%3Cfilter id=%27f%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.0042%27 numOctaves=%274%27 seed=%2711%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.22  0 0 0 0 0.50  0 0 0 0 0.66  0 0 0 1.1 -0.38%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23f%29%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27g%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 seed=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.18  0 0 0 0 0.38  0 0 0 0 0.50  0 0 0 0.5 -0.12%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23g%29%27/%3E%3C/svg%3E");
+  background-repeat: repeat, repeat;
+  background-size: 900px 900px, 300px 300px;
+  isolation: isolate;
+}
+@media (max-width: 700px) { .bc-page.bc-theme-kids { background-size: 700px 700px, 300px 300px; } }
+.bc-theme-kids .bz-leaf { display: block; position: fixed; z-index: -1; pointer-events: none; width: 230px; height: 276px; background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 240%27%3E%3Cpath d=%27M10 236 C58 174 92 112 152 20%27 fill=%27none%27 stroke=%27%232f6f7e%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z%27 transform=%27translate%2824 204%29 rotate%28-105%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C8.5 -11.6 23.8 -11.6 34.0 0 C23.8 11.6 8.5 11.6 0 0Z%27 transform=%27translate%2824 204%29 rotate%28-10%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z%27 transform=%27translate%2846 172%29 rotate%28-103%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C7.8 -10.5 21.7 -10.5 31.0 0 C21.7 10.5 7.8 10.5 0 0Z%27 transform=%27translate%2846 172%29 rotate%28-12%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z%27 transform=%27translate%2868 142%29 rotate%28-101%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C7.0 -9.5 19.6 -9.5 28.0 0 C19.6 9.5 7.0 9.5 0 0Z%27 transform=%27translate%2868 142%29 rotate%28-14%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z%27 transform=%27translate%2892 110%29 rotate%28-99%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C6.2 -8.5 17.5 -8.5 25.0 0 C17.5 8.5 6.2 8.5 0 0Z%27 transform=%27translate%2892 110%29 rotate%28-16%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z%27 transform=%27translate%28116 76%29 rotate%28-97%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C5.5 -7.5 15.4 -7.5 22.0 0 C15.4 7.5 5.5 7.5 0 0Z%27 transform=%27translate%28116 76%29 rotate%28-18%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z%27 transform=%27translate%28140 44%29 rotate%28-95%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3Cpath d=%27M0 0 C4.8 -6.5 13.3 -6.5 19.0 0 C13.3 6.5 4.8 6.5 0 0Z%27 transform=%27translate%28140 44%29 rotate%28-20%29%27 fill=%27%232f6f7e%27 fill-opacity=%27.38%27/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---- Colours by audience: men stay sage green, women get dusty rose ---- */
+.bz-aud-men.bc-theme-casual, .bz-aud-men.bc-theme-women { --bc-bg:#e4eadc; --bc-surface:#d6e0cb; --bc-line:#c3d0b5; --bc-border:#c3d0b5; --bc-muted:#566050; --bz-glow:#ffffff8c; }
+.bz-aud-women.bc-theme-casual, .bz-aud-women.bc-theme-women { --bc-bg:#f1e3e0; --bc-surface:#e7d2ce; --bc-line:#d9bfba; --bc-border:#d9bfba; --bc-muted:#6b5552; --bz-glow:#fff5f2a0; }
+.bz-aud-men .bc-world-casual { background: #d3ddc8; }
+.bz-aud-women .bc-world-casual, .bz-aud-women .bc-world-women { background: #e8d3cf; }
+.bz-aud-women .bc-world-women .bc-world-caption, .bz-aud-women .bc-world-casual .bc-world-caption { background: #fbf1eed0; }
+.bc-page.bz-aud-women.bc-theme-women, .bc-page.bz-aud-women.bc-theme-casual {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27900%27 height=%27900%27%3E%3Cfilter id=%27f%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.0042%27 numOctaves=%274%27 seed=%2711%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.70  0 0 0 0 0.40  0 0 0 0 0.45  0 0 0 1.1 -0.38%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23f%29%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27g%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 seed=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.28  0 0 0 0.5 -0.12%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23g%29%27/%3E%3C/svg%3E");
+}
+.bz-aud-women .bz-leaf, .bz-aud-women .bc-world-women::before, .bz-aud-women .bc-world-women::after,
+.bz-aud-women .bc-world-casual::before, .bz-aud-women .bc-world-casual::after { filter: hue-rotate(205deg) saturate(1.1); }
+.bz-aud-women .bc-primary, .bz-aud-women .bc-style-arrow, .bz-aud-women .bc-audience-nav button[aria-pressed="true"] { background: #8a5560; border-color: #8a5560; color: #fff; }
+.bz-aud-women .bc-world-hero button:not(.bc-all-styles), .bz-aud-women .bc-world-hero a.bc-primary { background: #8a5560; border-color: #8a5560; color: #fff; }
+.bz-aud-women .bc-world-hero h1, .bz-aud-women .bc-world-hero h2 { color: #4a2f35; }
+.bz-aud-women .bc-world-decoration::before, .bz-aud-women .bc-world-decoration::after { filter: hue-rotate(205deg); }
+.bz-aud-women .bc-primary, .bz-aud-women .bc-filter-row button[aria-pressed="true"], .bz-aud-women .bc-filter-row button.active { background: #8a5560 !important; border-color: #8a5560 !important; color: #fff !important; }
+.bz-aud-women.bc-theme-women, .bz-aud-women.bc-theme-casual { --bc-accent: #8a5560; --bc-button-ink: #ffffff; }
+
+/* ---- Shorter category pages ---- */
+@media (min-width: 701px) {
+  .bc-world-hero { min-height: 0; padding: 26px 5%; margin-bottom: 26px; }
+  .bc-world-visual { height: 250px; }
+  .bc-world-women .bc-world-visual { height: 270px; }
+  .bc-world-hero h1 { font-size: clamp(34px, 4vw, 52px) !important; line-height: 1.1 !important; }
+  .bc-style-grid { gap: 10px; }
+  .bc-style-card { padding: 8px 12px !important; gap: 12px; border-radius: 20px; }
+  .bc-style-thumb { width: 58px; height: 58px; border-radius: 14px; }
+  .bc-style-card strong { font-size: 18px; line-height: 1.3; }
+  .bc-style-card small { font-size: 11.5px; line-height: 1.4; margin-top: 1px; }
+  .bc-style-arrow { width: 30px; height: 30px; }
+}
+@media (max-width: 700px) {
+  .bc-style-grid { gap: 8px; }
+  .bc-style-card { min-height: 0 !important; padding: 8px 10px !important; }
+  .bc-style-thumb { width: 56px !important; height: 56px !important; }
+}

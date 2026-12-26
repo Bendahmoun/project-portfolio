@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import express from '../backend/node_modules/express/index.js';
+import { installCatalog } from '../backend/.test-build/catalog.js';
+const P='cccccccc-cccc-4ccc-8ccc-cccccccccccc',A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+async function server(t,{usage={},media=[A,B],exists=true}={}){
+ const queries=[];
+ const db=async (parts,...values)=>{const sql=parts.join('?');queries.push({sql,values});
+  if(sql.includes('from bouzid.products where id=')&&sql.includes('for update'))return exists?[{id:P,sku:'BZ-1'}]:[];
+  if(sql.includes('exists(select 1 from bouzid.stock_movements'))return [{moved:false,ordered:false,reserved:false,stocked:false,requested:false,...usage}];
+  if(sql.includes('select id from bouzid.product_media'))return media.map(id=>({id}));
+  if(sql.includes('select storage_key from bouzid.product_media'))return [];
+  return [];};
+ db.begin=async fn=>fn(db);
+ const app=express();app.use(express.json());app.use((req,_res,next)=>{req.actor={id:'dddddddd-dddd-4ddd-8ddd-dddddddddddd',permissions:new Set((req.headers['x-permissions']||'').split(','))};next()});
+ const permission=code=>(req,res,next)=>req.actor.permissions.has(code)?next():res.status(403).json({error:'Forbidden'});
+ installCatalog(app,db,permission,'https://synthetic.invalid','synthetic-key');
+ const handle=app.listen(0,'127.0.0.1');await new Promise(r=>handle.once('listening',r));t.after(()=>new Promise(r=>handle.close(r)));
+ const call=(method,path,body,permissions='catalog.write')=>fetch(`http://127.0.0.1:${handle.address().port}${path}`,{method,headers:{'Content-Type':'application/json','X-Permissions':permissions,Authorization:'Bearer x'},body:body&&JSON.stringify(body)});
+ return {queries,call};
+}
+const deletes=q=>q.filter(x=>/^\s*delete from/.test(x.sql)).map(x=>x.sql.trim().split(' ').slice(0,3).join(' '));
+test('delete and reorder need catalog.write',async t=>{const s=await server(t);
+ assert.equal((await s.call('DELETE',`/api/catalog/products/${P}`,undefined,'catalog.read')).status,403);
+ assert.equal((await s.call('PUT',`/api/catalog/products/${P}/media-order`,{ids:[B,A]},'catalog.read')).status,403);
+ assert.equal(s.queries.length,0);});
+for(const flag of ['moved','ordered','reserved','stocked','requested'])
+ test(`a product with ${flag} history is never deleted`,async t=>{const s=await server(t,{usage:{[flag]:true}});const r=await s.call('DELETE',`/api/catalog/products/${P}`);
+  assert.equal(r.status,409);assert.match((await r.json()).error,/Archive it instead/);assert.deepEqual(deletes(s.queries),[]);});
+test('a clean mistake product is deleted with its zero balances and an audit record',async t=>{const s=await server(t);const r=await s.call('DELETE',`/api/catalog/products/${P}`);
+ assert.equal(r.status,200);assert.deepEqual(deletes(s.queries),['delete from bouzid.inventory_balances','delete from bouzid.products']);
+ assert.ok(s.queries.some(q=>q.sql.includes('audit_events')&&q.values.includes('{"sku":"BZ-1"}')));});
+test('deleting a missing product returns 404',async t=>{const s=await server(t,{exists:false});assert.equal((await s.call('DELETE',`/api/catalog/products/${P}`)).status,404);});
+test('photo order is saved in the given order',async t=>{const s=await server(t);const r=await s.call('PUT',`/api/catalog/products/${P}/media-order`,{ids:[B,A]});assert.equal(r.status,200);
+ const ups=s.queries.filter(q=>q.sql.includes('update bouzid.product_media set sort_order'));assert.deepEqual(ups.map(u=>[u.values[0],u.values[1]]),[[0,B],[1,A]]);});
+test('photo order is refused when photos changed meanwhile',async t=>{const s=await server(t);
+ assert.equal((await s.call('PUT',`/api/catalog/products/${P}/media-order`,{ids:[A]})).status,409);
+ assert.equal((await s.call('PUT',`/api/catalog/products/${P}/media-order`,{ids:[A,'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee']})).status,409);
+ assert.equal((await s.call('PUT',`/api/catalog/products/${P}/media-order`,{ids:[A,A]})).status,400);
+ assert.equal(s.queries.filter(q=>q.sql.includes('set sort_order')).length,0);});

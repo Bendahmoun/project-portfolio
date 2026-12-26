@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { productInput, imageType } from '../backend/src/catalog-validation.ts';
+const input = () => ({commandId:'11111111-1111-4111-8111-111111111111',sku:'SYNTHETIC-MODEL',nameAr:'منتج اختبار',nameEn:'Synthetic model',categoryCode:'TEST',categoryAr:'اختبار',categoryEn:'Test',brand:'Bouzid',status:'draft',variants:[{color:'Black',size:'40',cost:100,price:299,stock:3},{color:'Black',size:'41',cost:100,price:299,stock:5}]});
+test('one product accepts multiple distinct sizes',()=>assert.equal(productInput.parse(input()).variants.length,2));
+test('rejects duplicate color/size, including case and whitespace',()=>{const x=input();x.variants[1]={...x.variants[0],color:' black '};assert.throws(()=>productInput.parse(x))});
+test('rejects negative and fractional stock',()=>{for(const stock of [-1,1.5]){const x=input();x.variants[0].stock=stock;assert.throws(()=>productInput.parse(x))}});
+test('rejects prices with more than two decimals',()=>{const x=input();x.variants[0].price=299.555;assert.throws(()=>productInput.parse(x))});
+test('existing stock cannot be overwritten from catalog editor',()=>{const x=input();x.variants[0].id='22222222-2222-4222-8222-222222222222';assert.throws(()=>productInput.parse(x));x.variants[0].stock=0;assert.doesNotThrow(()=>productInput.parse(x))});
+test('duplicate variant IDs rejected even if colors differ',()=>{const x=input();x.variants.forEach(v=>{v.id='22222222-2222-4222-8222-222222222222';v.stock=0});assert.throws(()=>productInput.parse(x))});
+test('Arabic and English are required independently',()=>{const x=input();x.nameEn=' ';assert.throws(()=>productInput.parse(x))});
+test('detects valid PNG header and refuses mismatched content type',()=>{const b=Buffer.from([137,80,78,71,13,10,26,10]);assert.equal(imageType(b,'image/png').extension,'png');assert.throws(()=>imageType(b,'image/jpeg'))});
+test('refuses SVG, empty files and oversized files',()=>{for(const b of [Buffer.from('<svg></svg>'),Buffer.alloc(0),Buffer.alloc(10*1024*1024+1)])assert.throws(()=>imageType(b,'image/png'))});
+test('supports JPEG and WebP signatures',()=>{assert.equal(imageType(Buffer.from([255,216,255]),'image/jpeg').extension,'jpg');assert.equal(imageType(Buffer.from('RIFF0000WEBP'),'image/webp').extension,'webp')});

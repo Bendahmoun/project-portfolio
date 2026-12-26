@@ -1,0 +1,5 @@
+
+:root{--bg:#111617;--panel:#192021;--panel-soft:#20292a;--panel-raised:#253031;--line:#efe1b815;--line-strong:#efe1b82c;--text:#f3eee3;--muted:#a8b5b1;--accent:#e4c68b;--primary:#74603f;--primary-hover:#8f774f;--selected:#e4c68b13;--accent-line:#e4c68b70;--green:#98cbb4;--danger:#e09b96;--danger-bg:#e09b9618;--warning:#ebc991;--thumb:#293a37;font-family:Manrope,'Segoe UI',sans-serif}
+:root[data-theme=light]{--bg:#f4efe6;--panel:#fcf8ef;--panel-soft:#ede8dc;--panel-raised:#fffaf1;--line:#35443d1c;--line-strong:#35443d33;--text:#26392f;--muted:#6b786e;--accent:#78603a;--primary:#526a59;--primary-hover:#405745;--selected:#526a5915;--accent-line:#526a5960;--green:#37664f;--thumb:#dfe5d8}
+
+.browser-shell .titlebar{background:var(--bg)}
